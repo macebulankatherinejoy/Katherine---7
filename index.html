@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katherine Joy Macebulan - Activity 7</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>KATHERINE JOY MACEBULAN</h1>
+    <p>DHT11 Temperature, Humidity &amp; Motion Monitoring</p>
+  </header>
+
+  <div id="firebaseStatus" class="status status-error">
+    Firebase Status: Connecting...
+  </div>
+
+  <section class="current-section">
+    <div class="sensor-card temperature-card">
+      <h2>🌡️ Temperature</h2>
+      <div id="currentTemperature" class="sensor-value">-- °C</div>
+    </div>
+
+    <div class="sensor-card humidity-card">
+      <h2>💧 Humidity</h2>
+      <div id="currentHumidity" class="sensor-value">-- %</div>
+    </div>
+  </section>
+
+  <!-- PIR MOTION DETECTION -->
+
+  <section class="card motion-card">
+    <div class="motion-heading">
+      <div>
+        <h2>🚶 PIR Motion Detection</h2>
+        <p>Real-time motion sensor status</p>
+      </div>
+
+      <span id="motionIndicator" class="motion-indicator inactive"></span>
+    </div>
+
+    <div id="motionStatus" class="motion-status inactive">
+      NO MOTION
+    </div>
+
+    <p id="motionDescription" class="motion-description">
+      Waiting for PIR sensor...
+    </p>
+  </section>
+
+  <!-- LED MANUAL CONTROL -->
+
+  <section class="card led-control-section">
+    <div class="section-header">
+      <h2>💡 LED Manual Control</h2>
+    </div>
+
+    <p>
+      Control each LED manually. Both LEDs will also turn ON
+      automatically when the PIR sensor detects motion.
+    </p>
+
+    <div class="current-section">
+
+      <div class="sensor-card">
+        <h2>💡 LED 1</h2>
+
+        <div id="led1Status" class="led-status inactive">
+          OFF
+        </div>
+
+        <p>Actual LED 1 Status</p>
+
+        <button
+          type="button"
+          id="led1Button"
+          class="purple-button">
+          TURN ON LED 1
+        </button>
+      </div>
+
+      <div class="sensor-card">
+        <h2>💡 LED 2</h2>
+
+        <div id="led2Status" class="led-status inactive">
+          OFF
+        </div>
+
+        <p>Actual LED 2 Status</p>
+
+        <button
+          type="button"
+          id="led2Button"
+          class="purple-button">
+          TURN ON LED 2
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="dashboard-layout">
+    <main class="dashboard-main">
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Sensor Graph</h2>
+          <a class="wifi-link" href="/wifi.html">📶 WiFi Settings</a>
+        </div>
+
+        <div class="chart-filter">
+          <label for="graphDate">Select Date:</label>
+          <select id="graphDate">
+            <option value="">Waiting for data...</option>
+          </select>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="sensorChart"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="history-header">
+          <h2>Sensor History</h2>
+
+          <button id="toggleHistory" class="purple-button">
+            Show History
+          </button>
+        </div>
+
+        <div id="historyContent" class="hidden">
+          <div class="history-controls">
+            <label for="historyDate">Select Date:</label>
+
+            <select id="historyDate">
+              <option value="">Waiting for data...</option>
+            </select>
+
+            <span id="recordCount">0 records</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Temperature</th>
+                  <th>Humidity</th>
+                </tr>
+              </thead>
+
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="3">Waiting for sensor data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>Katherine Activity 7 | DHT11 and PIR Monitoring System</p>
+    <p>ESP32 + Firebase + Motion Detection + LED Control</p>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
